@@ -1,6 +1,6 @@
 /* Karachi Bites - page logic */
 (function () {
-  const { api, store, toast, esc, money, handleForm, fmtDate } = window.App;
+  const { api, store, toast, esc, money, handleForm, fmtDate, img, icon, stars } = window.App;
   const CART_KEY = 'kb_cart';
   const DELIVERY_FEE = 150;
   const FREE_ABOVE = 2000;
@@ -30,16 +30,20 @@
 
   function dishCard(m) {
     return `
-      <div class="card card-hover">
-        <div class="card-media">${m.emoji}</div>
-        <span class="badge">${esc(m.category)}</span> ${m.spicy ? '<span class="badge badge-red">🌶 Spicy</span>' : ''}
-        <h3 style="margin-top:10px">${esc(m.name)}</h3>
-        <p class="muted" style="font-size:.9rem">${esc(m.desc)}</p>
+      <article class="card card-hover dish">
+        <div class="card-media">
+          <img src="${img(m.image, 600)}" alt="${esc(m.name)}" loading="lazy">
+          <span class="tag badge badge-dark">${esc(m.category)}</span>
+          ${m.spicy ? `<span class="tag-right badge badge-red">${icon('flame')} Spicy</span>` : ''}
+        </div>
+        <div class="dish-top">${stars(Math.round(m.rating || 5))}<span class="muted">${(m.rating || 5).toFixed(1)}</span></div>
+        <h3>${esc(m.name)}</h3>
+        <p class="muted dish-desc">${esc(m.desc)}</p>
         <div class="card-row">
           <span class="price">${money(m.price)}</span>
-          <button class="btn btn-sm" data-add="${m.id}">+ Add</button>
+          <button class="btn btn-sm" data-add="${m.id}" aria-label="Add ${esc(m.name)} to cart">${icon('cart')} Add</button>
         </div>
-      </div>`;
+      </article>`;
   }
 
   function bindAddButtons(root) {
@@ -66,6 +70,7 @@
     const grid = document.getElementById('menuGrid');
     const chips = document.getElementById('categoryChips');
     const search = document.getElementById('menuSearch');
+    const sort = document.getElementById('menuSort');
     let category = 'All';
     let timer;
 
@@ -73,6 +78,8 @@
       const q = encodeURIComponent(search.value.trim());
       try {
         const items = await api.get(`/api/menu?category=${encodeURIComponent(category)}&q=${q}`);
+        if (sort.value === 'price-asc') items.sort((a, b) => a.price - b.price);
+        if (sort.value === 'price-desc') items.sort((a, b) => b.price - a.price);
         grid.innerHTML = items.length ? items.map(dishCard).join('') : '<div class="empty">No dishes match your search.</div>';
       } catch (e) {
         grid.innerHTML = `<div class="empty">${esc(e.message)}</div>`;
@@ -94,6 +101,7 @@
       load();
     });
     search.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(load, 250); });
+    sort.addEventListener('change', load);
     bindAddButtons(grid);
     load();
   }
@@ -112,7 +120,7 @@
       } else {
         list.innerHTML = items.map(({ id, qty, item }) => `
           <div class="summary-line" style="align-items:center">
-            <span>${item.emoji} <strong>${esc(item.name)}</strong><br><span class="muted">${money(item.price)} each</span></span>
+            <span class="cart-item"><img src="${img(item.image, 160)}" alt="" loading="lazy"><span><strong>${esc(item.name)}</strong><br><span class="muted">${money(item.price)} each</span></span></span>
             <span style="display:flex;gap:8px;align-items:center">
               <button class="btn btn-sm btn-light" data-dec="${id}" aria-label="Decrease">−</button>
               <strong>${qty}</strong>
@@ -213,6 +221,13 @@
           <td><select data-order="${esc(o.id)}">${statuses.map((s) =>
             `<option${s === o.status ? ' selected' : ''}>${s}</option>`).join('')}</select></td>
         </tr>`).join('') : '<tr><td colspan="6" class="empty">No orders yet. Place one from the menu.</td></tr>';
+      const catering = await api.get('/api/admin/catering', headers());
+      document.getElementById('cateringBody').innerHTML = catering.length ? catering.map((c) => `
+        <tr><td><strong>${esc(c.id)}</strong><br><span class="muted">${fmtDate(c.createdAt)}</span></td>
+        <td>${esc(c.name)}<br><span class="muted">${esc(c.phone)}</span></td>
+        <td>${esc(c.event)}<br><span class="muted">${esc(c.package)}</span></td>
+        <td>${fmtDate(c.date)}</td><td>${c.guests}</td><td>${esc(c.notes) || '-'}</td></tr>`).join('')
+        : '<tr><td colspan="6" class="empty">No catering requests yet.</td></tr>';
     }
 
     handleForm(login, async (data) => {
@@ -237,10 +252,20 @@
     if (store.get('kb_admin', '')) load().catch(() => store.remove('kb_admin'));
   }
 
+  function initCatering() {
+    const date = document.getElementById('ctDate');
+    date.min = window.App.isoDate(new Date(Date.now() + 86400000));
+    handleForm(document.getElementById('cateringForm'), async (data, form) => {
+      const r = await api.post('/api/catering', data);
+      form.reset();
+      toast('Request ' + r.id + ' received. Our events team will call you soon.');
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     updateCount();
     const page = document.body.dataset.page;
-    const inits = { index: initHome, menu: initMenu, cart: initCart, track: initTrack, admin: initAdmin };
+    const inits = { index: initHome, menu: initMenu, cart: initCart, track: initTrack, admin: initAdmin, catering: initCatering };
     if (inits[page]) inits[page]();
   });
 })();
