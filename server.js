@@ -93,5 +93,28 @@ app.get('/api/admin/stats', adminOnly, (req, res) => {
   });
 });
 
+app.post('/api/catering', (req, res) => {
+  const b = req.body || {};
+  const err = missing(b, ['name', 'phone', 'date', 'guests', 'event']);
+  if (err) return res.status(400).json({ error: err });
+  if (!isPhone(b.phone)) return res.status(400).json({ error: 'Please enter a valid phone number' });
+  const guests = Math.floor(Number(b.guests));
+  if (!(guests >= 20 && guests <= 1000)) return res.status(400).json({ error: 'Catering is available for 20 to 1,000 guests' });
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(b.date) || b.date < new Date().toISOString().slice(0, 10)) {
+    return res.status(400).json({ error: 'Please choose an upcoming event date' });
+  }
+  const data = db();
+  data.catering = data.catering || [];
+  const reqst = {
+    id: id('CT'), name: clean(b.name, 80), phone: clean(b.phone, 20), event: clean(b.event, 40),
+    date: b.date, guests, package: clean(b.package, 40), notes: clean(b.notes, 600), createdAt: new Date().toISOString(),
+  };
+  data.catering.unshift(reqst);
+  save();
+  res.status(201).json(reqst);
+});
+
+app.get('/api/admin/catering', adminOnly, (req, res) => res.json(db().catering || []));
+
 mountContact(app);
 start(app, 'Karachi Bites');
