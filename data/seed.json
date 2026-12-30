@@ -1,22 +1,183 @@
 {
   "menu": [
-    {"id": 1, "name": "Chicken Tikka Boti", "category": "BBQ", "price": 750, "emoji": "🍢", "desc": "Charcoal-grilled boneless chicken in house tikka masala, 12 pcs.", "popular": true, "spicy": true},
-    {"id": 2, "name": "Beef Seekh Kabab", "category": "BBQ", "price": 680, "emoji": "🥩", "desc": "Hand-minced beef kababs with green chilli and coriander, 6 pcs.", "popular": true, "spicy": true},
-    {"id": 3, "name": "Malai Boti", "category": "BBQ", "price": 820, "emoji": "🍗", "desc": "Creamy, mild chicken boti marinated in cream and cheese.", "popular": false, "spicy": false},
-    {"id": 4, "name": "Chicken Karahi (Half)", "category": "Karahi", "price": 1250, "emoji": "🍲", "desc": "Tomato-based karahi with ginger, green chillies and fresh coriander.", "popular": true, "spicy": true},
-    {"id": 5, "name": "Mutton Karahi (Half)", "category": "Karahi", "price": 2100, "emoji": "🥘", "desc": "Slow-cooked tender mutton in a rich desi ghee karahi.", "popular": false, "spicy": true},
-    {"id": 6, "name": "White Karahi (Half)", "category": "Karahi", "price": 1400, "emoji": "🍛", "desc": "Yoghurt and black pepper karahi, creamy and aromatic.", "popular": false, "spicy": false},
-    {"id": 7, "name": "Sindhi Biryani", "category": "Biryani", "price": 450, "emoji": "🍚", "desc": "Spicy Karachi-style chicken biryani with aloo and plum.", "popular": true, "spicy": true},
-    {"id": 8, "name": "Beef Pulao", "category": "Biryani", "price": 480, "emoji": "🍛", "desc": "Fragrant yakhni pulao with tender beef and shami kabab.", "popular": false, "spicy": false},
-    {"id": 9, "name": "Zinger Burger", "category": "Fast Food", "price": 550, "emoji": "🍔", "desc": "Crispy fried chicken fillet, lettuce and garlic mayo.", "popular": true, "spicy": false},
-    {"id": 10, "name": "Bun Kabab Special", "category": "Fast Food", "price": 280, "emoji": "🥙", "desc": "Karachi classic with egg, chutney and onion rings.", "popular": false, "spicy": true},
-    {"id": 11, "name": "Garlic Naan", "category": "Breads", "price": 120, "emoji": "🫓", "desc": "Fresh tandoori naan brushed with garlic butter.", "popular": false, "spicy": false},
-    {"id": 12, "name": "Roghni Naan", "category": "Breads", "price": 90, "emoji": "🥖", "desc": "Soft sesame-topped naan from the tandoor.", "popular": false, "spicy": false},
-    {"id": 13, "name": "Mint Margarita", "category": "Drinks", "price": 350, "emoji": "🥤", "desc": "Fresh mint, lemon and soda blended with ice.", "popular": true, "spicy": false},
-    {"id": 14, "name": "Lassi (Sweet)", "category": "Drinks", "price": 250, "emoji": "🥛", "desc": "Thick yoghurt lassi topped with malai.", "popular": false, "spicy": false},
-    {"id": 15, "name": "Kheer", "category": "Desserts", "price": 300, "emoji": "🍮", "desc": "Slow-cooked rice pudding with cardamom and pistachio.", "popular": false, "spicy": false},
-    {"id": 16, "name": "Gulab Jamun (4 pcs)", "category": "Desserts", "price": 260, "emoji": "🍩", "desc": "Warm, syrup-soaked gulab jamun.", "popular": true, "spicy": false}
+    {
+      "id": 1,
+      "name": "Chicken Tikka Boti",
+      "category": "BBQ",
+      "price": 750,
+      "desc": "Charcoal-grilled boneless chicken in house tikka masala, 12 pcs.",
+      "popular": true,
+      "spicy": true,
+      "image": "1599487488170-d11ec9c172f0",
+      "rating": 4.6
+    },
+    {
+      "id": 2,
+      "name": "Beef Seekh Kabab",
+      "category": "BBQ",
+      "price": 680,
+      "desc": "Hand-minced beef kababs with green chilli and coriander, 6 pcs.",
+      "popular": true,
+      "spicy": true,
+      "image": "1532636875304-0c89119d9b4d",
+      "rating": 4.7
+    },
+    {
+      "id": 3,
+      "name": "Malai Boti",
+      "category": "BBQ",
+      "price": 820,
+      "desc": "Creamy, mild chicken boti marinated in cream and cheese.",
+      "popular": true,
+      "spicy": false,
+      "image": "1594266063697-304befca9629",
+      "rating": 4.8
+    },
+    {
+      "id": 4,
+      "name": "Chicken Karahi (Half)",
+      "category": "Karahi",
+      "price": 1250,
+      "desc": "Tomato-based karahi with ginger, green chillies and fresh coriander.",
+      "popular": true,
+      "spicy": true,
+      "image": "1603496987351-f84a3ba5ec85",
+      "rating": 4.9
+    },
+    {
+      "id": 5,
+      "name": "Mutton Karahi (Half)",
+      "category": "Karahi",
+      "price": 2100,
+      "desc": "Slow-cooked tender mutton in a rich desi ghee karahi.",
+      "popular": false,
+      "spicy": true,
+      "image": "1559203244-78de52adba0e",
+      "rating": 4.5
+    },
+    {
+      "id": 6,
+      "name": "White Karahi (Half)",
+      "category": "Karahi",
+      "price": 1400,
+      "desc": "Yoghurt and black pepper karahi, creamy and aromatic.",
+      "popular": false,
+      "spicy": false,
+      "image": "1764304733301-3a9f335f0c67",
+      "rating": 4.6
+    },
+    {
+      "id": 7,
+      "name": "Sindhi Biryani",
+      "category": "Biryani",
+      "price": 450,
+      "desc": "Spicy Karachi-style chicken biryani with aloo and plum.",
+      "popular": true,
+      "spicy": true,
+      "image": "1631515243349-e0cb75fb8d3a",
+      "rating": 4.7
+    },
+    {
+      "id": 8,
+      "name": "Beef Pulao",
+      "category": "Biryani",
+      "price": 480,
+      "desc": "Fragrant yakhni pulao with tender beef and shami kabab.",
+      "popular": false,
+      "spicy": false,
+      "image": "1633945274309-2c16c9682a8c",
+      "rating": 4.8
+    },
+    {
+      "id": 9,
+      "name": "Zinger Burger",
+      "category": "Fast Food",
+      "price": 550,
+      "desc": "Crispy fried chicken fillet, lettuce and garlic mayo.",
+      "popular": true,
+      "spicy": false,
+      "image": "1615297928064-24977384d0da",
+      "rating": 4.9
+    },
+    {
+      "id": 10,
+      "name": "Bun Kabab Special",
+      "category": "Fast Food",
+      "price": 280,
+      "desc": "Karachi classic with egg, chutney and onion rings.",
+      "popular": false,
+      "spicy": true,
+      "image": "1513185158878-8d8c2a2a3da3",
+      "rating": 4.5
+    },
+    {
+      "id": 11,
+      "name": "Garlic Naan",
+      "category": "Breads",
+      "price": 120,
+      "desc": "Fresh tandoori naan brushed with garlic butter.",
+      "popular": false,
+      "spicy": false,
+      "image": "1697155406014-04dc649b0953",
+      "rating": 4.6
+    },
+    {
+      "id": 12,
+      "name": "Roghni Naan",
+      "category": "Breads",
+      "price": 90,
+      "desc": "Soft sesame-topped naan from the tandoor.",
+      "popular": false,
+      "spicy": false,
+      "image": "1565557623262-b51c2513a641",
+      "rating": 4.7
+    },
+    {
+      "id": 13,
+      "name": "Mint Margarita",
+      "category": "Drinks",
+      "price": 350,
+      "desc": "Fresh mint, lemon and soda blended with ice.",
+      "popular": true,
+      "spicy": false,
+      "image": "1622322331040-088df8424c89",
+      "rating": 4.8
+    },
+    {
+      "id": 14,
+      "name": "Lassi (Sweet)",
+      "category": "Drinks",
+      "price": 250,
+      "desc": "Thick yoghurt lassi topped with malai.",
+      "popular": false,
+      "spicy": false,
+      "image": "1645516957558-c165fd13be62",
+      "rating": 4.9
+    },
+    {
+      "id": 15,
+      "name": "Kheer",
+      "category": "Desserts",
+      "price": 300,
+      "desc": "Slow-cooked rice pudding with cardamom and pistachio.",
+      "popular": false,
+      "spicy": false,
+      "image": "1777613112969-d7511ddfbe15",
+      "rating": 4.5
+    },
+    {
+      "id": 16,
+      "name": "Gulab Jamun (4 pcs)",
+      "category": "Desserts",
+      "price": 260,
+      "desc": "Warm, syrup-soaked gulab jamun.",
+      "popular": true,
+      "spicy": false,
+      "image": "1666190092159-3171cf0fbb12",
+      "rating": 4.6
+    }
   ],
   "orders": [],
-  "messages": []
+  "messages": [],
+  "subscribers": []
 }
